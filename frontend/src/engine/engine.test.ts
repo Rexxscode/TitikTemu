@@ -7,7 +7,7 @@ function statements(ids: string[]): EngineStatement[] {
   return ids.map((id) => ({ id, text: `Statement ${id}` }))
 }
 
-function grid(ids: string[], rows: number[][]): EngineVote[] {
+function grid(ids: string[], rows: (number | null)[][]): EngineVote[] {
   const votes: EngineVote[] = []
   rows.forEach((row, rowIndex) => {
     row.forEach((value, columnIndex) => {

@@ -15,7 +15,7 @@ import {
  * Divisive Score D(s) = max_g p(s,g) - min_g p(s,g)
  */
 export function computeStatementScores(
-  rawRows: RawRow[][],
+  rawRows: RawRow[],
   statementCount: number,
   labels: number[],
   clusterCount: number,

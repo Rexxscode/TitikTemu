@@ -49,7 +49,7 @@ function basisVector(length: number, index: number): number[] {
 /**
  * Mean-impute empty cells with each column's mean, then center every column.
  */
-export function imputeAndCenter(rawRows: RawRow[][]): number[][] {
+export function imputeAndCenter(rawRows: RawRow[]): number[][] {
   const rowCount = rawRows.length
   const columnCount = rowCount > 0 ? rawRows[0].length : 0
 
@@ -126,10 +126,10 @@ export function principalAxes(centered: number[][]): [number[], number[]] {
   axisX = canonicalSign(axisX)
 
   const seedY = Array.from({ length: s }, (_, j) => Math.cos(j + 1))
-  let axisY = orthogonalize(normalize(seedY) ?? basisVector(s, s > 1 ? 1 : 0), axisX)
-  if (axisY === null) {
-    axisY = orthogonalize(basisVector(s, s > 1 ? 1 : 0), axisX) ?? new Array<number>(s).fill(0)
-  }
+  let axisY: number[] =
+    orthogonalize(normalize(seedY) ?? basisVector(s, s > 1 ? 1 : 0), axisX) ??
+    orthogonalize(basisVector(s, s > 1 ? 1 : 0), axisX) ??
+    new Array<number>(s).fill(0)
   for (let iteration = 0; iteration < POWER_ITERATIONS; iteration++) {
     const next = orthogonalize(apply(axisY), axisX)
     if (next === null) {

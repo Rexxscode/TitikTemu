@@ -93,7 +93,7 @@ export function analyzeConsensus(input: ConsensusInput): ConsensusResult {
     return emptyResult(threshold, voterCount, statementCount, coverage)
   }
 
-  const rawRows: RawRow[][] = activeVoters.map((voterId) => {
+  const rawRows: RawRow[] = activeVoters.map((voterId) => {
     const row = rawByVoter.get(voterId)!
     return Array.from({ length: statementCount }, (_, column) => row.get(column) ?? null)
   })
