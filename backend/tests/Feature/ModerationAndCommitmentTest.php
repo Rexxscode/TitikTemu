@@ -173,6 +173,11 @@ class ModerationAndCommitmentTest extends TestCase
             ->assertJsonPath('commitment.status', 'in_progress')
             ->assertJsonCount(2, 'commitment.updates');
 
+        // A previous progress note cannot double as the deferral reason.
+        $this->patchJson("/api/rooms/{$code}/commitments/{$commitmentId}", [
+            'status' => 'deferred',
+        ], $mod)->assertStatus(422)->assertJsonPath('code', 'DEFERRED_NOTE_REQUIRED');
+
         $this->patchJson("/api/rooms/{$code}/commitments/{$commitmentId}", [
             'status' => 'deferred',
             'update_note' => 'Menunggu revisi kalender sekolah.',

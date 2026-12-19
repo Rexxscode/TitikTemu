@@ -5,9 +5,11 @@ namespace App\Services;
 use App\Domain\Enums\RejectionReason;
 use App\Domain\Enums\StatementStatus;
 use App\Exceptions\ApiException;
+use App\Http\Presenters\CommitmentPresenter;
 use App\Http\Presenters\StatementPresenter;
 use App\Models\Room;
 use App\Models\Statement;
+use App\Repositories\Contracts\CommitmentRepositoryInterface;
 use App\Repositories\Contracts\StatementRepositoryInterface;
 use App\Repositories\Contracts\VoteRepositoryInterface;
 use Carbon\CarbonInterface;
@@ -22,6 +24,7 @@ class StatementService
     public function __construct(
         private readonly StatementRepositoryInterface $statements,
         private readonly VoteRepositoryInterface $votes,
+        private readonly CommitmentRepositoryInterface $commitments,
     ) {}
 
     /**
@@ -132,6 +135,7 @@ class StatementService
                 'pendingStatements' => $all->where('status', StatementStatus::Pending)->count(),
                 'rejectedStatements' => $all->where('status', StatementStatus::Rejected)->count(),
             ],
+            'commitments' => CommitmentPresenter::collection($this->commitments->forRoom($room)),
         ];
     }
 

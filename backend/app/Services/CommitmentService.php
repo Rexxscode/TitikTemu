@@ -85,9 +85,15 @@ class CommitmentService
             ? CommitmentStatus::from($data['status'])
             : $commitment->status;
         $noteProvided = array_key_exists('update_note', $data);
-        $newNote = $noteProvided ? trim((string) $data['update_note']) : $commitment->update_note;
+        $newNote = $noteProvided
+            ? (($data['update_note'] ?? null) === null ? null : trim((string) $data['update_note']))
+            : $commitment->update_note;
+        // Entering "deferred" needs a fresh reason, even when an older progress note exists.
+        $effectiveDeferralNote = $noteProvided
+            ? $newNote
+            : ($commitment->status === CommitmentStatus::Deferred ? $commitment->update_note : null);
 
-        if ($newStatus === CommitmentStatus::Deferred && ($newNote === null || $newNote === '')) {
+        if ($newStatus === CommitmentStatus::Deferred && ($effectiveDeferralNote === null || $effectiveDeferralNote === '')) {
             throw new ApiException('DEFERRED_NOTE_REQUIRED', 'Status ditunda wajib menyertakan alasan.', 422);
         }
 
