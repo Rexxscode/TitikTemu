@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+
+  /* Paper & ink */
+  --paper: #f7f2e8;
+  --paper-deep: #efe7d6;
+  --card: #fffdf8;
+  --card-tint: #fbf6ec;
+  --tint: #f1e9da;
+  --line: #ddd2bf;
+  --line-strong: #c9bca4;
+  --ink: #182229;
+  --ink-soft: #334048;
+  --muted: #4f5c63;
+
+  /* Brand */
+  --pine: #0d4f47;
+  --pine-deep: #093a34;
+  --pine-soft: #dcebe6;
+  --pine-mist: #eef5f2;
+  --vermillion: #c8541a;
+  --vermillion-strong: #a8410f;
+  --vermillion-soft: #fbe6d7;
+  --gold: #e8b25c;
+  --gold-strong: #f3c879;
+  --gold-soft: #f8ead0;
+  --gold-ink: #6f4709;
+
+  /* Night surfaces (bridge band, footer, Room Mode) */
+  --night: #0b2426;
+  --night-2: #102f31;
+  --cream: #f4efe3;
+
+  /* Status */
+  --danger: #a8321f;
+  --danger-ink: #7f2515;
+  --danger-soft: #f8dfd9;
+  --success: #0f6240;
+  --success-soft: #dbefe2;
+  --warning-ink: #6b4a05;
+  --warning-soft: #fbf0d6;
+  --info-ink: #1d4e5c;
+  --info-soft: #e7f0f3;
+
+  /* Shape & depth */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(24, 34, 41, 0.05), 0 6px 16px -10px rgba(24, 34, 41, 0.18);
+  --shadow-md: 0 2px 4px rgba(24, 34, 41, 0.04), 0 20px 44px -26px rgba(24, 34, 41, 0.32);
+  --shadow-lg: 0 34px 80px -38px rgba(9, 58, 52, 0.5);
+
+  /* Layout */
+  --container: 1180px;
+  --container-medium: 980px;
+  --container-narrow: 780px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  /* Default focus ring on paper surfaces */
+  --focus: #0e6b5f;
+}

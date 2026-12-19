@@ -1,0 +1,48 @@
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './home.css';
+@import './create.css';
+@import './room.css';
+@import './moderator.css';
+@import './archive.css';
+@import './demo.css';
+@import './screen.css';
+
+/* ==========================================================================
+   Global glue
+   ========================================================================== */
+
+main:focus,
+#room-content:focus,
+#main-content:focus {
+  outline: none;
+}
+
+button.room-bar__link {
+  cursor: pointer;
+}
+
+/* Details markers use custom chrome where styled */
+details > summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep embedded screens from inheriting paper text colour */
+.demo-preview-overlay {
+  color-scheme: dark;
+}
+
+@media print {
+  .site-header,
+  .room-bar,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+}
